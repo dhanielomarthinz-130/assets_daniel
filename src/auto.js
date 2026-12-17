@@ -49,7 +49,8 @@
     const todo = [];
     els.forEach(el => { const n = want(el); if ((el.dataset.ad || '') !== n) todo.push([el, n]); });
     todo.forEach(([el, n]) => {
-      if (n) { el.dataset.ad = n; el.dataset.asset = 'asset-daniel'; } else { delete el.dataset.ad; delete el.dataset.asset; }
+      if (n) { el.dataset.ad = n; el.dataset.asset = 'asset-daniel-imsula'; } else { delete el.dataset.ad; delete el.dataset.asset; }
+      el.classList.toggle('asset-daniel-imsula', !!n); // nama terlihat saat Inspect
       // Inline + important: tetap tampil walau CSS sistem memaksa "background: none !important"
       Object.entries(BG).forEach(([k, v]) => n ? el.style.setProperty(k, v, 'important') : el.style.removeProperty(k));
     });

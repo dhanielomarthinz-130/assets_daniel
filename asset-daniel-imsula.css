@@ -1,6 +1,6 @@
 /* Asset Daniel: ikon berwarna. Pakai: <i class="ad ad-save"></i>. Ukuran mengikuti font-size. */
 .ad{display:inline-block;width:1em;height:1em;font-size:20px;line-height:1;vertical-align:-.2em;background:var(--ad) center/contain no-repeat;flex-shrink:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-/* Ikon Material yang diwarnai asset-daniel.js: huruf transparan dan gambar latar dipasang inline oleh skripnya */
+/* Ikon Material yang diwarnai asset-daniel-imsula.js: huruf transparan dan gambar latar dipasang inline oleh skripnya */
 [data-ad]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ad-account-circle,[data-ad="account-circle"]{--ad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d1efff' stroke='%230064d9' stroke-width='2'/%3E%3Ccircle cx='16' cy='12.5' r='4.5' fill='%23ffd27a' stroke='%230064d9' stroke-width='2'/%3E%3Cpath d='M8 25.500c1-4.500 4-6.500 8-6.500s7 2 8 6.500' fill='%23fff' stroke='%230064d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .ad-add,[data-ad="add"]{--ad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M16 5v22M5 16h22' fill='none' stroke='%2321a366' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}

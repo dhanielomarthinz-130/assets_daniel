@@ -6,8 +6,8 @@ Buka `index.html` untuk melihat, mencari, menyalin kode, dan mengunduh satu per 
 
 ## Isi
 
-- `asset-daniel.css`: semua ikon dalam satu file
-- `asset-daniel.js`: opsional, mengubah ikon Google Material Symbols yang sudah ada menjadi ikon berwarna
+- `asset-daniel-imsula.css`: semua ikon dalam satu file
+- `asset-daniel-imsula.js`: opsional, mengubah ikon Google Material Symbols yang sudah ada menjadi ikon berwarna
 - `favicon/`: Logo D (SVG, ICO, PNG 16/32/192/512, ikon iPhone)
 - `svg/`, `png/64/`, `png/256/`: file satuan, PNG latar transparan untuk Excel, Word, PowerPoint
 - `src/`: sumber gambar dan skrip pembuatnya
@@ -15,7 +15,7 @@ Buka `index.html` untuk melihat, mencari, menyalin kode, dan mengunduh satu per 
 ## Pakai ikon
 
 ```html
-<link rel="stylesheet" href="asset-daniel/asset-daniel.css">
+<link rel="stylesheet" href="asset-daniel-imsula/asset-daniel-imsula.css">
 
 <i class="ad ad-save"></i> Simpan
 <i class="ad ad-delete" style="font-size:32px"></i>
@@ -28,8 +28,8 @@ Ukuran mengikuti `font-size` (bawaan 20px). Tombol yang isinya ikon saja perlu k
 Cukup tambahkan dua baris ini di `<head>`. `<span class="material-symbols-outlined">save</span>` otomatis berwarna.
 
 ```html
-<link rel="stylesheet" href="asset-daniel/asset-daniel.css">
-<script src="asset-daniel/asset-daniel.js"></script>
+<link rel="stylesheet" href="asset-daniel-imsula/asset-daniel-imsula.css">
+<script src="asset-daniel-imsula/asset-daniel-imsula.js"></script>
 ```
 
 - Di tombol atau latar gelap, ikon tetap satu warna supaya terbaca.
@@ -40,10 +40,10 @@ Cukup tambahkan dua baris ini di `<head>`. `<span class="material-symbols-outlin
 ## Pakai favicon Logo D
 
 ```html
-<link rel="icon" type="image/svg+xml" href="asset-daniel/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="asset-daniel/favicon/favicon-32.png">
-<link rel="shortcut icon" href="asset-daniel/favicon/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="asset-daniel/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="asset-daniel-imsula/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="asset-daniel-imsula/favicon/favicon-32.png">
+<link rel="shortcut icon" href="asset-daniel-imsula/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="asset-daniel-imsula/favicon/apple-touch-icon.png">
 ```
 
 ## Tambah ikon

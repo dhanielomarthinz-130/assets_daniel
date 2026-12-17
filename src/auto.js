@@ -1,5 +1,5 @@
 // Asset Daniel: mengganti ikon Google Material Symbols yang sudah ada menjadi ikon berwarna, otomatis.
-// <script src="asset-daniel.js"></script> sesudah asset-daniel.css. Atribut opsional di tag script:
+// <script src="asset-daniel-imsula.js"></script> sesudah asset-daniel-imsula.css. Atribut opsional di tag script:
 //   data-force="selector"  selalu berwarna walau latarnya gelap
 //   data-class=".ms"      kelas ikon Material di sistem ini, kalau bukan .material-symbols-outlined
 //   data-skip="selector"   jangan diubah

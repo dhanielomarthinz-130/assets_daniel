@@ -182,7 +182,7 @@ Object.assign(COLOR,{
  keyboard_hide:r(2.5,4,27,14,2.5,W)+p('M7.500 9h.1M12 9h.1M16.500 9h.1M21 9h.1M25 9h.1M10 14h12','none',B,2.8)+p('m12 23 4 4.500 4-4.500','none',O,3),shuffle:p('M4 9h4.500c6 0 9 14 15 14H28m-4-4.500 4.500 4.500L24 27.500','none',B,2.8)+p('M4 23h4.500c6 0 9-14 15-14H28m-4-4.500L28.500 9 24 13.500','none',O,2.8)
 });
 
-// ---- Hanya lewat kelas .ad-nama. Tidak dipasang otomatis oleh asset-daniel.js: di sistem, warna ikon status / panah ikut teksnya ----
+// ---- Hanya lewat kelas .ad-nama. Tidak dipasang otomatis oleh asset-daniel-imsula.js: di sistem, warna ikon status / panah ikut teksnya ----
 const ring=(k,bg,d,w)=>c(16,16,12.5,bg,k)+p(d,'none',k,w||3);
 const arr=(d)=>p(d,'none',B,3.2);
 const EXTRA={

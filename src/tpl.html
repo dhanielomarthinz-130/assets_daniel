@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asset Daniel</title>
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+<link rel="stylesheet" href="asset-daniel.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#131e29;background:#f5f6f7}
+header{position:sticky;top:0;z-index:2;background:#0064d9;color:#fff;padding:16px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0;margin-right:auto}h1 small{font-weight:400;font-size:13px;margin-left:8px}
+input{width:300px;max-width:100%;padding:9px 12px;border:0;border-radius:6px;font:inherit}
+main{max-width:1240px;margin:0 auto;padding:20px 24px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.c{background:#fff;border-radius:10px;padding:16px 10px 10px;text-align:center;box-shadow:0 1px 3px rgba(34,53,72,.2)}
+.c .ad{font-size:44px}.c b{display:block;margin-top:8px;font-size:12.5px;overflow-wrap:anywhere}.c small{display:block;color:#556b81;font-size:11px;min-height:16px;overflow-wrap:anywhere}
+.b{display:flex;gap:4px;margin-top:8px}.b button{flex:1;border:1px solid #bcc3ca;background:#fff;color:#0064d9;border-radius:6px;padding:5px 0;font-weight:600;font-size:11px;cursor:pointer}.b button:hover{background:#ebf8ff}
+#t{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#131e29;color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:opacity .15s;pointer-events:none}#t.on{opacity:1}
+.logo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(34,53,72,.2)}.logo img{width:56px;height:56px}.logo div{margin-right:auto}.logo a{color:#0064d9;font-weight:600;font-size:13px}
+</style></head><body>
+<header><h1>Asset Daniel<small id="n"></small></h1><input id="q" type="search" placeholder="Cari ikon" aria-label="Cari ikon"></header>
+<main><section class="logo"><img src="favicon/favicon.svg" alt=""><div><b>Logo D</b><br>Favicon untuk semua sistem</div><a href="favicon/favicon.svg" download>SVG</a><a href="favicon/favicon.ico" download>ICO</a><a href="favicon/favicon-32.png" download>PNG 32</a><a href="favicon/icon-192.png" download>PNG 192</a><a href="favicon/icon-512.png" download>PNG 512</a><a href="favicon/apple-touch-icon.png" download>iPhone</a></section><div id="g"></div></main><div id="t" role="status"></div>
+<script>
+const L=/*DATA*/[];const $=i=>document.getElementById(i);let tm;
+const toast=m=>{$('t').textContent=m;$('t').className='on';clearTimeout(tm);tm=setTimeout(()=>$('t').className='',1500)};
+function draw(){const q=$('q').value.trim().toLowerCase().replace(/[ _]+/g,'-');const l=L.filter(i=>!q||[i.name,...i.alias].some(n=>n.includes(q)));$('n').textContent=l.length+' ikon';
+$('g').innerHTML=l.map(i=>'<div class="c"><i class="ad ad-'+i.name+'"></i><b>'+i.name+'</b><small>'+i.alias.join(', ')+'</small><div class="b" data-n="'+i.name+'"><button data-a="copy">Salin</button><button data-a="svg">SVG</button><button data-a="png">PNG</button></div></div>').join('')||'Tidak ada ikon yang cocok.';}
+function save(u,n){const a=document.createElement('a');a.href=u;a.download=n;a.click()}
+async function copy(s){try{await navigator.clipboard.writeText(s)}catch(e){const x=document.createElement('textarea');x.value=s;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}toast('Tersalin: '+s)}
+$('g').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=L.find(x=>x.name===b.parentNode.dataset.n),a=b.dataset.a;
+if(a==='copy')return copy('<i class="ad ad-'+i.name+'"></i>');
+if(a==='svg')return save('data:image/svg+xml,'+encodeURIComponent(i.svg),i.name+'.svg');
+const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(m,0,0,512,512);save(c.toDataURL('image/png'),i.name+'.png')};m.src='data:image/svg+xml,'+encodeURIComponent(i.svg.replace('width="32" height="32"','width="512" height="512"'))};
+$('q').oninput=draw;draw();
+</script></body></html>

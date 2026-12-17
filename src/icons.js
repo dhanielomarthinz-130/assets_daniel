@@ -201,4 +201,22 @@ const EXTRA={
  mail:r(3,6,26,20,2.5,L)+p('m4 8.500 12 9.500 12-9.500','none',B),phone:p('M9.500 3.500 13 11l-3.500 2.500c1.500 4 5 7.500 9 9L21 19l7.500 3.500c0 4-2.500 6-5.500 6C13 28.500 3.500 19 3.500 9c0-3 2-5.500 6-5.500z',GL,G),
  payments:r(2.5,7,27,18,2.5,GL,G)+c(16,16,4.5,W,G)+p('M7 12v.1M25 20v.1','none',G,3),wallet:p('M4 9a3 3 0 0 1 3-3h17v5',Y,O)+r(4,10,24,17,2.5,Y,O)+r(20,15.5,9.5,6.5,2,W,O)
 };
+
+// Tambahan untuk halaman operator (packstock & Instan Pickup)
+Object.assign(EXTRA, {
+ progress_activity:c(16,16,12,'none',L,3.4)+p('M16 4a12 12 0 1 1-12 12','none',B,3.4),
+ task_alt:p('M27.500 14.500A11.500 11.500 0 1 1 21 5.800','none',G,3)+p('m10 15.500 5 5L28.500 7','none',G,3.400),
+ play_arrow:p('M9 5v22l18-11z',GL,G,2.4),
+ unfold_more:arr('m9 12 7-7 7 7M9 20l7 7 7-7'),
+ keyboard_arrow_down:arr('m6 12 10 10 10-10'),
+ priority_high:p('M16 5v14','none',R,4)+c(16,26,2.4,R,R,1)
+});
+Object.assign(COLOR, {
+ playlist_add:p('M4 8h17M4 15h17M4 22h10','none',B,3)+plus(23.5,22.5),
+ move_up:r(5,17,14,11,2.5,L)+p('M22 15V4.500m-4.500 4.500 4.500-4.500 4.500 4.500','none',O,3),
+ handshake:r(2,10,5,11,1.5,Y,O)+r(25,10,5,11,1.5,Y,O)+p('M7 12l5-3 4 1.500 4-1.500 5 3v8l-6 5.500a2 2 0 0 1-2.800 0L7 20z',L)+p('M12 15.500l4 3.500M15 13l4.500 4','none',B,2),
+ call_split:p('M16 28V17L6 6M16 17 26 6','none',B,3)+p('M6 13V5.500h7.500M26 13V5.500h-7.500','none',O,3),
+ backspace:p('M11 6h15a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H11L2.500 16z',L)+p('m14 11.500 9 9M23 11.500l-9 9','none',R,3),
+ network_check:wifi(B)+okDot(24.5,24.5)
+});
 module.exports = {COLOR, EXTRA};

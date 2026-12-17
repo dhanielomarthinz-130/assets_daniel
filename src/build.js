@@ -16,6 +16,6 @@ fs.writeFileSync(path.join(out,'asset-daniel-imsula.css'),`/* Asset Daniel: ikon
 `+list.map(i=>[i.name,...i.alias].map(n=>'.ad-'+n+',[data-ad="'+n+'"]').join(',')+'{--ad:'+uri(i.svg)+'}').join('\n')+'\n');
 const data=JSON.stringify(list).split('</').join('<'+String.fromCharCode(92)+'/');
 fs.writeFileSync(path.join(out,'index.html'),fs.readFileSync(path.join(src,'tpl.html'),'utf8').replace('/*DATA*/[]',()=>data));
-fs.writeFileSync(path.join(out,'asset-daniel-imsula.js'),fs.readFileSync(path.join(src,'auto.js'),'utf8').replace('/*NAMES*/',()=>Object.keys(COLOR).map(k=>k.replace(/_/g,'-')).sort().join(' ')));
+fs.writeFileSync(path.join(out,'asset-daniel-imsula.js'),fs.readFileSync(path.join(src,'auto.js'),'utf8').replace('/*NAMES*/',()=>Object.keys(COLOR).map(k=>k.replace(/_/g,'-')).sort().join(' ')).replace('/*ALL*/',()=>list.flatMap(i=>[i.name,...i.alias]).sort().join(' ')));
 if(process.argv[2])fs.writeFileSync(process.argv[2],'<!doctype html><body><script>const L='+data+';(async()=>{const o={};for(const i of L)for(const z of [64,256]){const m=new Image();m.src="data:image/svg+xml,"+encodeURIComponent(i.svg.replace(/width="32" height="32"/,\'width="\'+z+\'" height="\'+z+\'"\'));await m.decode();const c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(m,0,0,z,z);o[z+"/"+i.name]=c.toDataURL("image/png").split(",")[1];}document.body.innerHTML="<pre id=o>@@"+JSON.stringify(o)+"@@</pre>";})()</script></body>');
 console.log(list.length+' gambar,',list.reduce((n,i)=>n+1+i.alias.length,0)+' nama');

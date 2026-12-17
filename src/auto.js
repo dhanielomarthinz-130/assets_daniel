@@ -74,9 +74,12 @@
   function want(el) {
     const n = key(el.textContent);
     if (!ALL.has(n) || (SKIP && el.closest(SKIP))) return '';
+    // font-size 0 (mis. panah grup sidebar yang digambar lewat ::after): jangan disentuh, ikonnya bukan teks ini
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 6) return '';
     const color = NAMES.has(n);
     if (color && FORCE && el.matches(FORCE)) return n;
-    if (color && parseFloat(getComputedStyle(el).fontSize) >= 12 && !onDark(el)) return n;
+    if (color && fs >= 12 && !onDark(el)) return n;
     if (!MASK) return '';
     // Ikon yang punya latar sendiri (lencana bulat dsb.) tidak dibuat mono: latarnya akan tertutup
     if (el.dataset.adMode !== 'mono') { const b = rgb(getComputedStyle(el).backgroundColor); if (b && b.a > 0.05) return ''; }
